@@ -135,6 +135,7 @@ export default function TravelBookShelf({ trips, loading }: { trips: Trip[]; loa
             >
               <span className="bookshelf-volume-spine" aria-hidden="true" />
               <span className="bookshelf-volume-band" aria-hidden="true" />
+              <span className={`bookshelf-volume-ribbon bookshelf-ribbon-${theme.tone}`} aria-hidden="true" />
               <span className="bookshelf-volume-top">
                 <span className="bookshelf-volume-seal" aria-hidden="true">
                   DTA

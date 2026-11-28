@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import type { TravelBookMedia } from '../../application/travel-book/travel-book-application'
 import { useApplicationServices } from '../../ui/application-context'
 
@@ -14,11 +14,14 @@ export interface TravelBookMediaGalleryProps {
   media: TravelBookMedia[]
 }
 
+const LIGHTBOX_SWIPE_PX = 44
+
 export default function TravelBookMediaGallery({ tripId, dayId, media }: TravelBookMediaGalleryProps) {
   const { travelBook } = useApplicationServices('travelBook')
   const [items, setItems] = useState<LoadedTravelBookMedia[]>([])
   const [loading, setLoading] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const lightboxSwipeStartX = useRef<number | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -65,6 +68,14 @@ export default function TravelBookMediaGallery({ tripId, dayId, media }: TravelB
     Boolean(entry.url && entry.media.kind === 'image'),
   )
 
+  const stepPhoto = (delta: number): void => {
+    if (imageItems.length <= 1) return
+    setLightboxIndex((current) => {
+      if (current === null) return null
+      return (current + delta + imageItems.length) % imageItems.length
+    })
+  }
+
   useEffect(() => {
     if (lightboxIndex === null) return
     const onKeyDown = (event: KeyboardEvent): void => {
@@ -83,6 +94,19 @@ export default function TravelBookMediaGallery({ tripId, dayId, media }: TravelB
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [imageItems.length, lightboxIndex])
+
+  const onStagePointerDown = (event: PointerEvent<HTMLDivElement>): void => {
+    lightboxSwipeStartX.current = event.clientX
+  }
+
+  const onStagePointerUp = (event: PointerEvent<HTMLDivElement>): void => {
+    const startX = lightboxSwipeStartX.current
+    lightboxSwipeStartX.current = null
+    if (startX === null) return
+    const dx = event.clientX - startX
+    if (dx <= -LIGHTBOX_SWIPE_PX) stepPhoto(1)
+    else if (dx >= LIGHTBOX_SWIPE_PX) stepPhoto(-1)
+  }
 
   if (media.length === 0) return null
 
@@ -103,6 +127,7 @@ export default function TravelBookMediaGallery({ tripId, dayId, media }: TravelB
           const tiltClass = index % 2 === 0 ? 'travel-book-media-tilt-left' : 'travel-book-media-tilt-right'
           return (
             <figure className={`travel-book-media-item ${tiltClass}`} key={item.id}>
+              <span className="travel-book-washi-tape" aria-hidden="true" />
               {url && item.kind === 'image' && (
                 <button
                   type="button"
@@ -152,7 +177,14 @@ export default function TravelBookMediaGallery({ tripId, dayId, media }: TravelB
                 Chiudi ×
               </button>
             </header>
-            <div className="travel-book-lightbox-stage">
+            <div
+              className="travel-book-lightbox-stage"
+              onPointerDown={onStagePointerDown}
+              onPointerUp={onStagePointerUp}
+              onPointerCancel={() => {
+                lightboxSwipeStartX.current = null
+              }}
+            >
               <img
                 src={activePhoto.url}
                 alt={activePhoto.media.caption?.trim() || activePhoto.media.originalName || 'Foto del viaggio'}
@@ -163,11 +195,7 @@ export default function TravelBookMediaGallery({ tripId, dayId, media }: TravelB
                     type="button"
                     className="travel-book-lightbox-nav travel-book-lightbox-prev"
                     aria-label="Foto precedente"
-                    onClick={() =>
-                      setLightboxIndex((current) =>
-                        current === null ? 0 : current <= 0 ? imageItems.length - 1 : current - 1,
-                      )
-                    }
+                    onClick={() => stepPhoto(-1)}
                   >
                     ‹
                   </button>
@@ -175,11 +203,7 @@ export default function TravelBookMediaGallery({ tripId, dayId, media }: TravelB
                     type="button"
                     className="travel-book-lightbox-nav travel-book-lightbox-next"
                     aria-label="Foto successiva"
-                    onClick={() =>
-                      setLightboxIndex((current) =>
-                        current === null ? 0 : current >= imageItems.length - 1 ? 0 : current + 1,
-                      )
-                    }
+                    onClick={() => stepPhoto(1)}
                   >
                     ›
                   </button>

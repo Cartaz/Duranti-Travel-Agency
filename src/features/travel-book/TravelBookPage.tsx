@@ -48,6 +48,7 @@ export default function TravelBookPage() {
   const [mobileSection, setMobileSection] = useState<MobilePageSection>('all')
   const [turn, setTurn] = useState<TurnAnimation | null>(null)
   const [dragTiltDeg, setDragTiltDeg] = useState(0)
+  const [coverPeekDeg, setCoverPeekDeg] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const swipeRef = useRef<SwipeGesture | null>(null)
@@ -59,6 +60,7 @@ export default function TravelBookPage() {
   }, [])
 
   const openBook = useCallback(() => {
+    setCoverPeekDeg(0)
     setBookOpen((wasOpen) => {
       if (wasOpen) return true
       triggerTurn('cover-open')
@@ -70,6 +72,7 @@ export default function TravelBookPage() {
     setBookOpen(false)
     setTurn(null)
     setDragTiltDeg(0)
+    setCoverPeekDeg(0)
   }, [])
 
   const goToChapter = useCallback(
@@ -104,6 +107,7 @@ export default function TravelBookPage() {
           setBookOpen(false)
           setMobileSection('all')
           setTurn(null)
+          setCoverPeekDeg(0)
         }
       })
       .catch((cause) => {
@@ -159,6 +163,7 @@ export default function TravelBookPage() {
       if (Math.abs(dy) > SWIPE_LOCK_THRESHOLD_PX && Math.abs(dy) > Math.abs(dx)) {
         gesture.aborted = true
         setDragTiltDeg(0)
+        setCoverPeekDeg(0)
         return
       }
       if (Math.abs(dx) > SWIPE_LOCK_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy) * 1.35) {
@@ -166,6 +171,13 @@ export default function TravelBookPage() {
       } else {
         return
       }
+    }
+
+    if (!bookOpen && book && book.chapters.length > 0) {
+      // Dragging left on the closed hardcover physically swings the cover open in real time.
+      const peek = dx < 0 ? Math.max(-58, (dx / 180) * 58) : Math.min(8, (dx / 180) * 8)
+      setCoverPeekDeg(peek)
+      return
     }
     const clamped = Math.max(-14, Math.min(14, (dx / 180) * 14))
     setDragTiltDeg(clamped)
@@ -176,6 +188,7 @@ export default function TravelBookPage() {
     if (!gesture || gesture.pointerId !== event.pointerId) return
     swipeRef.current = null
     setDragTiltDeg(0)
+    setCoverPeekDeg(0)
     if (cancelled || gesture.aborted || !gesture.horizontalLocked || !book || book.chapters.length === 0) return
 
     const dx = event.clientX - gesture.startX
@@ -215,10 +228,11 @@ export default function TravelBookPage() {
   const theme = bookCoverThemeForStatus(book.status)
   const chapter = book.chapters[chapterIndex]
   const progress = book.chapters.length ? ((chapterIndex + 1) / book.chapters.length) * 100 : 0
-  const stackThicknessPx = Math.min(14, Math.max(6, 5 + book.chapters.length))
+  const stackThicknessPx = Math.min(16, Math.max(8, 6 + book.chapters.length))
   const remainingPagesPx = book.chapters.length
     ? Math.max(4, Math.round(((book.chapters.length - chapterIndex) / book.chapters.length) * stackThicknessPx))
     : 4
+  const hasNextChapter = chapterIndex < book.chapters.length - 1
 
   return (
     <article
@@ -229,6 +243,7 @@ export default function TravelBookPage() {
           '--book-stack-px': `${stackThicknessPx}px`,
           '--book-remaining-px': `${remainingPagesPx}px`,
           '--book-drag-deg': `${dragTiltDeg.toFixed(2)}deg`,
+          '--cover-peek-deg': `${coverPeekDeg.toFixed(2)}deg`,
         } as CSSProperties
       }
     >
@@ -251,16 +266,35 @@ export default function TravelBookPage() {
           onPointerUp={(event) => finishPointerGesture(event, false)}
           onPointerCancel={(event) => finishPointerGesture(event, true)}
         >
-          <div className="travel-book-closed-volume">
+          <div className={`travel-book-closed-volume ${coverPeekDeg !== 0 ? 'is-peeking' : ''}`}>
+            <div className="travel-book-desk-shadow" aria-hidden="true" />
             <div className="travel-book-closed-back" aria-hidden="true" />
             <div className="travel-book-closed-spine" aria-hidden="true" />
             <div className="travel-book-closed-pages" aria-hidden="true" />
+
+            {/* First cream paper sheet peeking underneath when the user drags the hardcover */}
+            <div className="travel-book-underpage" aria-hidden="true">
+              {book.chapters[0] && (
+                <>
+                  <span>{formatDate(book.chapters[0].date)}</span>
+                  <strong>{book.chapters[0].title ?? `Giorno ${book.chapters[0].sequence}`}</strong>
+                </>
+              )}
+            </div>
+
+            <span className={`travel-book-ribbon travel-book-ribbon-${theme.tone}`} aria-hidden="true" />
 
             <header
               className={`travel-book-cover travel-book-cover-${theme.tone}`}
               onClick={book.chapters.length > 0 ? openBook : undefined}
             >
+              <span className="travel-book-cover-spine-ridge" aria-hidden="true" />
               <span className="travel-book-cover-band" aria-hidden="true" />
+              <span className="travel-book-corner travel-book-corner-tl" aria-hidden="true" />
+              <span className="travel-book-corner travel-book-corner-tr" aria-hidden="true" />
+              <span className="travel-book-corner travel-book-corner-bl" aria-hidden="true" />
+              <span className="travel-book-corner travel-book-corner-br" aria-hidden="true" />
+
               <div className="travel-book-cover-top">
                 <span className="travel-book-cover-seal" aria-hidden="true">
                   DTA
@@ -272,6 +306,11 @@ export default function TravelBookPage() {
                 <p className="eyebrow">Libro di viaggio</p>
                 <h1 id="travel-book-title">{book.title}</h1>
                 {book.subtitle && <p className="travel-book-subtitle">{book.subtitle}</p>}
+                <div className="travel-book-cover-ornament" aria-hidden="true">
+                  <span />
+                  <i>✦</i>
+                  <span />
+                </div>
                 <p className="travel-book-range">{formatBookDateRange(book.startDate, book.endDate)}</p>
               </div>
 
@@ -300,7 +339,9 @@ export default function TravelBookPage() {
           </div>
 
           {book.chapters.length > 0 ? (
-            <p className="travel-book-gesture-hint">Tocca la copertina o scorri verso sinistra per aprire il diario.</p>
+            <p className="travel-book-gesture-hint">
+              Tocca la copertina o trascina verso sinistra per aprire il diario.
+            </p>
           ) : (
             <section className="travel-book-empty">
               <h2>Il libro è pronto per il primo capitolo</h2>
@@ -326,6 +367,8 @@ export default function TravelBookPage() {
             onPointerCancel={(event) => finishPointerGesture(event, true)}
           >
             <div className={`travel-book-board travel-book-board-${theme.tone}`}>
+              <span className={`travel-book-open-ribbon travel-book-ribbon-${theme.tone}`} aria-hidden="true" />
+
               <div className="travel-book-mobile-tabs" role="tablist" aria-label="Vista pagina su schermo stretto">
                 <button
                   type="button"
@@ -363,10 +406,22 @@ export default function TravelBookPage() {
               >
                 <div className="travel-book-page travel-book-page-copy" aria-labelledby="travel-book-chapter-title">
                   <span className="travel-book-spine-stitch" aria-hidden="true" />
-                  <p className="travel-book-date">{formatDate(chapter.date)}</p>
-                  <p className="travel-book-chapter-number">{String(chapterIndex + 1).padStart(2, '0')}</p>
+                  <div className="travel-book-page-kicker">
+                    <p className="travel-book-date">{formatDate(chapter.date)}</p>
+                    <span className="travel-book-stamp" aria-hidden="true">
+                      CAP. {String(chapterIndex + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <p className="travel-book-chapter-number" aria-hidden="true">
+                    {String(chapterIndex + 1).padStart(2, '0')}
+                  </p>
                   <h2 id="travel-book-chapter-title">{chapter.title ?? `Giorno ${chapter.sequence}`}</h2>
                   {chapter.summary && <p className="travel-book-summary">{chapter.summary}</p>}
+                  <div className="travel-book-divider" aria-hidden="true">
+                    <span />
+                    <i>✦</i>
+                    <span />
+                  </div>
                   {chapter.journalText ? (
                     <div className="travel-book-journal">{chapter.journalText}</div>
                   ) : (
@@ -384,6 +439,15 @@ export default function TravelBookPage() {
                       <span>✦</span>
                       <p>Uno spazio per i ricordi di questa giornata</p>
                     </div>
+                  )}
+                  {hasNextChapter && (
+                    <button
+                      type="button"
+                      className="travel-book-corner-curl"
+                      onClick={() => goToChapter(chapterIndex + 1)}
+                      aria-label="Volta alla pagina successiva"
+                      title="Volta pagina"
+                    />
                   )}
                 </div>
 
@@ -425,7 +489,7 @@ export default function TravelBookPage() {
             </div>
             <button
               type="button"
-              disabled={chapterIndex === book.chapters.length - 1}
+              disabled={!hasNextChapter}
               onClick={() => goToChapter(chapterIndex + 1)}
               aria-label="Capitolo successivo"
             >

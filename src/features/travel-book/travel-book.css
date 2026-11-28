@@ -1,14 +1,16 @@
 .travel-book-shell {
   width: min(100%, 1180px);
   margin: 0 auto;
-  padding: 0.4rem 0 2.5rem;
+  padding: 0.35rem 0 4.5rem;
   --book-paper: #fffdf7;
-  --book-paper-warm: #f7efe0;
-  --book-ink: #302a25;
-  --book-muted: #766d63;
-  --book-stack-px: 10px;
+  --book-paper-warm: #f6ecd8;
+  --book-ink: #2c241d;
+  --book-muted: #766a5c;
+  --book-gold: #dfca96;
+  --book-stack-px: 12px;
   --book-remaining-px: 8px;
   --book-drag-deg: 0deg;
+  --cover-peek-deg: 0deg;
   color: var(--book-ink);
 }
 
@@ -17,14 +19,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.75rem;
 }
 
 .travel-book-back {
   display: inline-flex;
   align-items: center;
   min-height: 40px;
-  color: #d6bc8b;
+  color: #dbc291;
   text-decoration: none;
   font-weight: 650;
   font-size: 0.92rem;
@@ -32,45 +34,68 @@
 
 .travel-book-cover-toggle {
   min-height: 40px;
-  padding: 8px 13px;
+  padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid #5c4b39;
+  border: 1px solid rgba(219, 194, 145, 0.34);
   background: rgba(34, 27, 20, 0.88);
-  color: #efe2c4;
+  color: #f2e5cb;
   font-size: 0.82rem;
   font-weight: 600;
 }
 
 /* ===== CLOSED 3D HARDCOVER STAGE ===== */
 .travel-book-closed-stage {
+  position: relative;
   display: grid;
   justify-items: center;
-  gap: 1.25rem;
-  padding: 1.2rem 0.5rem 0.5rem;
-  perspective: 1500px;
+  gap: 1.5rem;
+  padding: 1.4rem 0.65rem 1.2rem;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse 64% 46% at 50% 10%, rgba(226, 198, 134, 0.16), transparent 64%),
+    radial-gradient(ellipse 72% 40% at 50% 88%, rgba(0, 0, 0, 0.45), transparent 70%);
+  perspective: 1600px;
   touch-action: pan-y;
 }
 
 .travel-book-closed-volume {
   position: relative;
-  width: min(100%, 380px);
-  min-height: clamp(440px, 64svh, 540px);
+  width: min(100%, 376px);
+  min-height: clamp(450px, 64svh, 548px);
   transform-style: preserve-3d;
-  transform: rotateX(4deg) rotateY(calc(-7deg + var(--book-drag-deg)));
-  transition: transform 280ms cubic-bezier(0.22, 0.85, 0.3, 1);
+  transform: rotateX(5deg) rotateY(-8deg);
+  transition: transform 340ms cubic-bezier(0.22, 0.85, 0.3, 1);
 }
 
 .travel-book-closed-volume:hover {
-  transform: rotateX(2deg) rotateY(-3deg) translateY(-3px);
+  transform: rotateX(3deg) rotateY(-4deg) translateY(-4px);
+}
+
+.travel-book-closed-volume.is-peeking {
+  transform: rotateX(3deg) rotateY(-2deg);
+}
+
+/* Grounded soft shadow on the atelier desk */
+.travel-book-desk-shadow {
+  position: absolute;
+  left: 6%;
+  right: 4%;
+  bottom: -24px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72), transparent 72%);
+  filter: blur(10px);
+  transform: translateZ(-22px);
+  pointer-events: none;
 }
 
 .travel-book-closed-back {
   position: absolute;
   inset: 0;
   border-radius: 8px 18px 18px 8px;
-  background: #171410;
+  background: #14110e;
   transform: translateZ(calc(var(--book-stack-px) * -1));
-  box-shadow: 0 32px 64px rgba(0, 0, 0, 0.58);
+  box-shadow: 0 34px 70px rgba(0, 0, 0, 0.65);
 }
 
 .travel-book-closed-spine {
@@ -80,7 +105,7 @@
   left: calc(var(--book-stack-px) * -1);
   width: var(--book-stack-px);
   border-radius: 4px 0 0 4px;
-  background: linear-gradient(90deg, #161411, #383028, #14120f);
+  background: linear-gradient(90deg, #13110e, #3f352b, #16130f);
   transform-origin: right center;
   transform: rotateY(-90deg);
 }
@@ -89,14 +114,71 @@
   position: absolute;
   top: 9px;
   bottom: 9px;
-  right: calc(var(--book-stack-px) * -0.75);
+  right: calc(var(--book-stack-px) * -0.78);
   width: var(--book-stack-px);
-  border-radius: 0 5px 5px 0;
-  background: repeating-linear-gradient(90deg, #f3e9d4 0 1.5px, #cbbca2 1.5px 3px);
+  border-radius: 0 6px 6px 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.16), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.22)),
+    repeating-linear-gradient(90deg, #f6eedb 0 1.4px, #c9b99e 1.4px 2.8px);
   box-shadow:
-    inset 2px 0 5px rgba(0, 0, 0, 0.32),
-    4px 10px 24px rgba(0, 0, 0, 0.35);
+    inset 2px 0 6px rgba(0, 0, 0, 0.36),
+    6px 12px 26px rgba(0, 0, 0, 0.42);
   pointer-events: none;
+}
+
+/* Warm cotton first page resting directly beneath the hardcover */
+.travel-book-underpage {
+  position: absolute;
+  inset: 7px 6px 7px 4px;
+  border-radius: 4px 13px 13px 4px;
+  background: linear-gradient(90deg, #e7dbc3 0%, #fffdf7 10%, #f6ecd8 100%);
+  color: #42372d;
+  padding: 28px 22px 22px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: inset 18px 0 24px -16px rgba(0, 0, 0, 0.38);
+  pointer-events: none;
+}
+
+.travel-book-underpage span {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #847665;
+}
+
+.travel-book-underpage strong {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+/* Satin ribbon bookmark trailing from bottom of closed volume */
+.travel-book-ribbon {
+  position: absolute;
+  left: 44px;
+  bottom: -22px;
+  width: 18px;
+  height: 30px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+  pointer-events: none;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.48);
+  transform: translateZ(-2px);
+}
+
+.travel-book-ribbon-leather {
+  background: linear-gradient(180deg, #be3f35, #7f211a);
+}
+
+.travel-book-ribbon-moss {
+  background: linear-gradient(180deg, #cea95c, #8e6f30);
+}
+
+.travel-book-ribbon-navy {
+  background: linear-gradient(180deg, #a64053, #6a2130);
 }
 
 .travel-book-cover {
@@ -108,60 +190,121 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: clamp(1.5rem, 5vw, 2.25rem) clamp(1.5rem, 5vw, 2.25rem) clamp(1.5rem, 5vw, 2rem) clamp(1.9rem, 6vw, 2.6rem);
+  padding: clamp(1.6rem, 5vw, 2.3rem) clamp(1.5rem, 5vw, 2.2rem) clamp(1.55rem, 5vw, 2.1rem) clamp(2rem, 6vw, 2.7rem);
   border-radius: 8px 18px 18px 8px;
-  border: 1px solid rgba(226, 221, 174, 0.42);
+  border: 1px solid rgba(235, 217, 169, 0.46);
   color: #fffaf1;
   cursor: pointer;
+  transform-origin: left center;
+  transform: rotateY(var(--cover-peek-deg));
+  transition: transform 280ms cubic-bezier(0.22, 0.85, 0.3, 1);
   -webkit-tap-highlight-color: transparent;
   box-shadow:
-    inset 22px 0 28px -16px rgba(0, 0, 0, 0.72),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    inset 24px 0 30px -16px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 248, 226, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.travel-book-closed-volume.is-peeking .travel-book-cover {
+  transition: none;
 }
 
 .travel-book-cover-moss {
   background:
-    radial-gradient(circle at 82% 14%, rgba(212, 213, 170, 0.25), transparent 36%),
-    linear-gradient(150deg, #354429 0%, #1e271b 58%, #131710 100%);
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0 2px, transparent 2px 5px),
+    radial-gradient(circle at 80% 14%, rgba(235, 224, 174, 0.28), transparent 40%),
+    linear-gradient(152deg, #3a4c2d 0%, #222e1d 54%, #12170f 100%);
 }
 
 .travel-book-cover-leather {
   background:
-    radial-gradient(circle at 82% 14%, rgba(235, 198, 146, 0.25), transparent 36%),
-    linear-gradient(150deg, #74472c 0%, #482a19 58%, #28170e 100%);
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.022) 0 2px, transparent 2px 5px),
+    radial-gradient(circle at 80% 14%, rgba(246, 206, 152, 0.28), transparent 40%),
+    linear-gradient(152deg, #7f4c2e 0%, #4e2d1a 54%, #28150c 100%);
 }
 
 .travel-book-cover-navy {
   background:
-    radial-gradient(circle at 82% 14%, rgba(196, 212, 232, 0.22), transparent 36%),
-    linear-gradient(150deg, #2b3e55 0%, #1a2738 58%, #101722 100%);
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 5px),
+    radial-gradient(circle at 80% 14%, rgba(206, 220, 240, 0.22), transparent 40%),
+    linear-gradient(152deg, #2e435c 0%, #1c2a3c 54%, #0f1622 100%);
 }
 
+/* Embossed gold double-rule inner frame */
 .travel-book-cover::before {
   content: '';
   position: absolute;
-  inset: 0.8rem 0.85rem 0.8rem 1.25rem;
-  border: 1px solid rgba(226, 221, 174, 0.24);
+  inset: 0.85rem 0.9rem 0.85rem 1.35rem;
+  border: 1px solid rgba(235, 217, 169, 0.3);
   border-radius: 4px 12px 12px 4px;
+  box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+}
+
+.travel-book-cover-spine-ridge {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.6), rgba(255, 245, 220, 0.2), rgba(0, 0, 0, 0.45));
   pointer-events: none;
 }
 
 .travel-book-cover-band {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: -1px;
+  bottom: -1px;
   right: 24px;
-  width: 9px;
-  background: rgba(10, 9, 8, 0.46);
-  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.14);
+  width: 10px;
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.56), rgba(32, 26, 22, 0.68), rgba(0, 0, 0, 0.56));
+  box-shadow:
+    -3px 0 6px rgba(0, 0, 0, 0.34),
+    inset 1px 0 0 rgba(255, 255, 255, 0.16);
   pointer-events: none;
+}
+
+/* Subtle brass corner accents tucked underneath the elastic strap */
+.travel-book-corner {
+  position: absolute;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(235, 217, 169, 0.52);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.travel-book-corner-tl {
+  top: 20px;
+  left: 28px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.travel-book-corner-tr {
+  top: 20px;
+  right: 21px;
+  border-width: 1.5px 1.5px 0 0;
+}
+
+.travel-book-corner-bl {
+  bottom: 20px;
+  left: 28px;
+  border-width: 0 0 1.5px 1.5px;
+}
+
+.travel-book-corner-br {
+  bottom: 20px;
+  right: 21px;
+  border-width: 0 1.5px 1.5px 0;
 }
 
 .travel-book-cover-top,
 .travel-book-cover-inner,
 .travel-book-cover-footer {
   position: relative;
-  z-index: 1;
+  z-index: 3;
 }
 
 .travel-book-cover-top {
@@ -169,65 +312,92 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-right: 16px;
+  padding-right: 18px;
 }
 
 .travel-book-cover-seal {
-  width: 50px;
-  height: 50px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  border: 1px solid rgba(223, 219, 164, 0.48);
+  border: 1px solid rgba(235, 218, 170, 0.55);
   display: grid;
   place-items: center;
   font-family: Georgia, serif;
   font-size: 14px;
   letter-spacing: 0.08em;
-  color: #e4e1b0;
-  background: rgba(15, 18, 12, 0.42);
+  color: #f3e4b8;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 240, 198, 0.16), rgba(15, 16, 12, 0.48));
+  box-shadow: inset 0 0 0 4px rgba(235, 218, 170, 0.09);
 }
 
 .travel-book-cover-status {
   padding: 5px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(12, 10, 8, 0.36);
+  border: 1px solid rgba(255, 245, 224, 0.24);
+  background: rgba(12, 10, 8, 0.4);
   font-size: 10px;
   font-weight: 650;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: #f0e5d1;
+  color: #f2e7d2;
 }
 
 .travel-book-cover-inner {
-  padding-right: 14px;
+  padding-right: 18px;
 }
 
 .travel-book-cover h1 {
   margin: 0.45rem 0 0.5rem;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(2.1rem, 8vw, 3.1rem);
+  font-size: clamp(2.15rem, 8vw, 3.05rem);
   font-weight: 500;
   line-height: 1.02;
+  color: #fdf6e8;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
   text-wrap: balance;
 }
 
 .travel-book-subtitle,
 .travel-book-range {
-  margin: 0.55rem 0 0;
+  margin: 0.5rem 0 0;
 }
 
 .travel-book-subtitle {
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1rem, 3.2vw, 1.22rem);
+  font-size: clamp(1rem, 3.2vw, 1.2rem);
   font-style: italic;
-  color: #e4dfbf;
+  color: #e9e2c3;
+}
+
+.travel-book-cover-ornament {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0.95rem 0 0.65rem;
+  max-width: 180px;
+  color: rgba(235, 218, 170, 0.65);
+}
+
+.travel-book-cover-ornament span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(235, 218, 170, 0.5), rgba(235, 218, 170, 0.12));
+}
+
+.travel-book-cover-ornament span:last-child {
+  background: linear-gradient(270deg, rgba(235, 218, 170, 0.5), rgba(235, 218, 170, 0.12));
+}
+
+.travel-book-cover-ornament i {
+  font-style: normal;
+  font-size: 11px;
 }
 
 .travel-book-range {
-  font-size: 0.84rem;
-  letter-spacing: 0.06em;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.78;
+  color: rgba(246, 237, 219, 0.82);
 }
 
 .travel-book-cover-footer {
@@ -236,78 +406,86 @@
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  padding-right: 14px;
+  padding-right: 18px;
 }
 
 .travel-book-cover-count {
   margin: 0;
   padding: 0.38rem 0.78rem;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(255, 245, 224, 0.24);
   border-radius: 999px;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.09em;
+  background: rgba(12, 10, 8, 0.26);
 }
 
 .travel-book-open-cta {
   min-height: 44px;
-  padding: 10px 16px;
+  padding: 10px 18px;
   border-radius: 999px;
-  border: 1px solid rgba(232, 209, 159, 0.58);
-  background: linear-gradient(180deg, #d8bd84, #ae8e58);
-  color: #1a140e;
+  border: 1px solid rgba(242, 222, 172, 0.66);
+  background: linear-gradient(180deg, #e0c68d 0%, #b39157 100%);
+  color: #19130c;
   font-weight: 700;
   font-size: 0.9rem;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 226, 0.5),
+    0 12px 26px rgba(0, 0, 0, 0.38);
 }
 
 .travel-book-open-cta:hover:not(:disabled) {
-  background: linear-gradient(180deg, #e1c790, #b8975f);
-  border-color: #f0dba9;
+  background: linear-gradient(180deg, #e8d09a 0%, #bd9b60 100%);
+  border-color: #f5e2b4;
 }
 
 .travel-book-gesture-hint {
-  margin: 0;
+  margin: 0.35rem 0 0;
   text-align: center;
-  font-size: 0.85rem;
-  color: #b4a594;
+  font-size: 0.84rem;
+  color: #b7a896;
 }
 
 /* ===== OPEN 3D BOOK READER ===== */
 .travel-book-reader {
   display: grid;
-  gap: 0.9rem;
+  gap: 0.85rem;
 }
 
 .travel-book-open-header {
   text-align: center;
-  color: #f3eadc;
+  color: #f6ede0;
 }
 
 .travel-book-open-header h1 {
   margin: 0;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.35rem, 4vw, 1.9rem);
+  font-size: clamp(1.3rem, 3.8vw, 1.85rem);
   font-weight: 500;
+  letter-spacing: -0.015em;
 }
 
 .travel-book-open-header p {
-  margin: 0.25rem 0 0;
-  font-size: 0.82rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: #b4a594;
 }
 
 .travel-book-desk {
-  perspective: 1800px;
+  perspective: 1850px;
   touch-action: pan-y;
 }
 
 .travel-book-board {
   position: relative;
-  padding: 10px;
+  padding: 11px 14px 12px;
   border-radius: 1.55rem;
-  border: 1px solid rgba(226, 221, 174, 0.3);
-  box-shadow: 0 26px 62px rgba(0, 0, 0, 0.48);
+  border: 1px solid rgba(235, 217, 169, 0.34);
+  box-shadow:
+    0 30px 72px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 246, 224, 0.16);
   transform-style: preserve-3d;
   transform: rotateY(calc(var(--book-drag-deg) * 0.45));
   transition: transform 240ms cubic-bezier(0.22, 0.85, 0.3, 1);
@@ -318,15 +496,28 @@
 }
 
 .travel-book-board-moss {
-  background: linear-gradient(150deg, #324027, #1b2418);
+  background: linear-gradient(150deg, #36472a, #1a2317);
 }
 
 .travel-book-board-leather {
-  background: linear-gradient(150deg, #694028, #351f13);
+  background: linear-gradient(150deg, #72442a, #341e12);
 }
 
 .travel-book-board-navy {
-  background: linear-gradient(150deg, #27394f, #141e2c);
+  background: linear-gradient(150deg, #2a3d54, #141e2c);
+}
+
+/* Satin ribbon bookmark tucked at the top of the open spine */
+.travel-book-open-ribbon {
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 44px;
+  z-index: 4;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
 }
 
 .travel-book-mobile-tabs {
@@ -337,15 +528,15 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  perspective: 1600px;
+  perspective: 1650px;
   transform-style: preserve-3d;
 }
 
 .travel-book-page,
 .travel-book-empty {
-  border: 1px solid var(--border-subtle, #d8d4ca);
+  border: 1px solid #d9cfbd;
   background: var(--book-paper);
-  box-shadow: 0 20px 55px rgb(46 37 28 / 10%);
+  box-shadow: 0 20px 55px rgb(46 37 28 / 12%);
 }
 
 .travel-book-page {
@@ -357,22 +548,29 @@
     box-shadow 240ms ease;
 }
 
+/* Tactile cotton-rag lighting curve on desktop open spread */
 .travel-book-page:first-child {
-  border-radius: 1.1rem 0 0 1.1rem;
-  border-right-color: rgb(48 42 37 / 18%);
-  background: linear-gradient(270deg, #ede2cc 0%, var(--book-paper) 7%, var(--book-paper-warm) 100%);
+  border-radius: 1.05rem 0 0 1.05rem;
+  border-right-color: rgb(48 42 37 / 20%);
+  background:
+    repeating-linear-gradient(0deg, rgba(120, 96, 66, 0.022) 0 1px, transparent 1px 28px),
+    linear-gradient(270deg, #e4d6ba 0%, #fbf5e7 5%, #fffdf8 24%, #f7efe0 100%);
   box-shadow:
-    -12px 22px 45px rgb(46 37 28 / 8%),
-    inset -22px 0 32px -24px rgb(0 0 0 / 38%);
+    -6px 0 0 -1px #ebe1cc,
+    -10px 0 0 -2px #d8ccb4,
+    -14px 24px 48px rgb(24 18 12 / 24%),
+    inset -28px 0 36px -24px rgb(0 0 0 / 42%);
 }
 
 .travel-book-page:last-child {
-  border-radius: 0 1.1rem 1.1rem 0;
+  border-radius: 0 1.05rem 1.05rem 0;
   border-left: 0;
-  background: linear-gradient(90deg, #ede2cc 0%, var(--book-paper) 7%, var(--book-paper-warm) 100%);
+  background: linear-gradient(90deg, #e4d6ba 0%, #fbf5e7 5%, #fffdf8 24%, #f7efe0 100%);
   box-shadow:
-    12px 22px 45px rgb(46 37 28 / 8%),
-    inset 22px 0 32px -24px rgb(0 0 0 / 38%);
+    6px 0 0 -1px #ebe1cc,
+    10px 0 0 -2px #d8ccb4,
+    14px 24px 48px rgb(24 18 12 / 24%),
+    inset 28px 0 36px -24px rgb(0 0 0 / 42%);
 }
 
 .travel-book-spine-stitch {
@@ -384,54 +582,115 @@
   flex-direction: column;
 }
 
+.travel-book-page-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 0.5rem;
+}
+
 .travel-book-date {
-  margin: 0 0 0.45rem;
-  font-size: 0.78rem;
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   color: var(--book-muted);
+}
+
+.travel-book-stamp {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border: 1.5px dashed rgba(138, 91, 66, 0.55);
+  border-radius: 4px;
+  color: rgba(138, 91, 66, 0.82);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transform: rotate(-3deg);
 }
 
 .travel-book-chapter-number {
   position: absolute;
-  top: 1.4rem;
-  right: 1.7rem;
+  bottom: 1.45rem;
+  right: 1.85rem;
   margin: 0;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 2.4rem;
-  color: rgb(48 42 37 / 11%);
+  font-size: 3rem;
+  line-height: 1;
+  color: rgb(48 42 37 / 9%);
+  pointer-events: none;
 }
 
 .travel-book-page h2 {
-  max-width: 14ch;
-  margin: 0 0 1.1rem;
+  max-width: 15ch;
+  margin: 0.2rem 0 0.9rem;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.85rem, 4vw, 3.1rem);
+  font-size: clamp(1.85rem, 4vw, 3rem);
   font-weight: 500;
   line-height: 1.06;
+  color: #261e17;
   text-wrap: balance;
 }
 
 .travel-book-summary {
-  max-width: 42ch;
+  max-width: 44ch;
+  margin: 0;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.12rem;
+  font-size: 1.1rem;
   font-style: italic;
   line-height: 1.6;
-  color: #51483f;
+  color: #54493e;
+}
+
+.travel-book-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 1.1rem 0 1.15rem;
+  max-width: 170px;
+  color: rgba(118, 106, 92, 0.55);
+}
+
+.travel-book-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(118, 106, 92, 0.35), transparent);
+}
+
+.travel-book-divider span:first-child {
+  background: linear-gradient(270deg, rgba(118, 106, 92, 0.35), transparent);
+}
+
+.travel-book-divider i {
+  font-style: normal;
+  font-size: 10px;
 }
 
 .travel-book-journal {
   max-width: 60ch;
-  margin-top: 1.4rem;
   white-space: pre-wrap;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.04rem;
+  font-size: 1.05rem;
   line-height: 1.85;
+  color: #30271f;
+}
+
+/* Editorial drop cap on the opening letter of the journal entry */
+.travel-book-journal::first-letter {
+  float: left;
+  padding: 0.12rem 0.5rem 0 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 3.1rem;
+  line-height: 0.86;
+  font-weight: 500;
+  color: #6b482e;
 }
 
 .travel-book-placeholder {
-  margin-top: 1.4rem;
+  margin: 0;
+  font-family: Georgia, serif;
   font-style: italic;
   color: var(--book-muted);
 }
@@ -440,9 +699,47 @@
   align-self: flex-start;
   margin-top: auto;
   padding-top: 1.8rem;
-  color: #5b4832;
+  color: #5d4730;
   font-weight: 650;
-  text-underline-offset: 3px;
+  font-size: 0.9rem;
+  text-underline-offset: 4px;
+}
+
+/* Interactive curled page corner for flipping forward */
+.travel-book-corner-curl {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 14px 0 1rem 0;
+  background: linear-gradient(
+    315deg,
+    rgba(218, 205, 180, 0.92) 0%,
+    rgba(246, 238, 220, 0.95) 44%,
+    rgba(110, 92, 70, 0.18) 50%,
+    transparent 54%
+  );
+  box-shadow: -3px -3px 10px rgba(48, 42, 37, 0.14);
+  cursor: pointer;
+  transition:
+    width 180ms ease,
+    height 180ms ease;
+}
+
+.travel-book-corner-curl:hover:not(:disabled) {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(
+    315deg,
+    rgba(212, 196, 168, 0.96) 0%,
+    rgba(252, 245, 230, 0.98) 45%,
+    rgba(110, 92, 70, 0.24) 51%,
+    transparent 55%
+  );
 }
 
 /* ===== 3D TURNING LEAF OVERLAY ===== */
@@ -455,34 +752,34 @@
   z-index: 6;
   pointer-events: none;
   transform-origin: left center;
-  border-radius: 0 1.1rem 1.1rem 0;
-  background: linear-gradient(90deg, #dfd2b8 0%, #fffdf7 14%, #f4ead6 100%);
+  border-radius: 0 1.05rem 1.05rem 0;
+  background: linear-gradient(90deg, #d7c7a9 0%, #fffdf8 18%, #f2e6cf 75%, #e5d7bd 100%);
   box-shadow:
-    inset 18px 0 28px -18px rgba(0, 0, 0, 0.42),
-    -14px 12px 34px rgba(0, 0, 0, 0.28);
+    inset 22px 0 32px -18px rgba(0, 0, 0, 0.48),
+    -18px 14px 38px rgba(0, 0, 0, 0.34);
   backface-visibility: visible;
 }
 
 .travel-book-turning-cover-open.travel-book-turning-moss {
-  background: linear-gradient(150deg, #354429, #1e271b);
+  background: linear-gradient(152deg, #3a4c2d, #1c2618);
 }
 .travel-book-turning-cover-open.travel-book-turning-leather {
-  background: linear-gradient(150deg, #74472c, #482a19);
+  background: linear-gradient(152deg, #7f4c2e, #3f2314);
 }
 .travel-book-turning-cover-open.travel-book-turning-navy {
-  background: linear-gradient(150deg, #2b3e55, #1a2738);
+  background: linear-gradient(152deg, #2e435c, #162232);
 }
 
 .travel-book-turning-cover-open {
-  animation: book-leaf-forward 580ms cubic-bezier(0.22, 0.82, 0.28, 1) forwards;
+  animation: book-leaf-forward 600ms cubic-bezier(0.22, 0.82, 0.28, 1) forwards;
 }
 
 .travel-book-turning-next {
-  animation: book-leaf-forward 460ms cubic-bezier(0.24, 0.82, 0.28, 1) forwards;
+  animation: book-leaf-forward 480ms cubic-bezier(0.24, 0.82, 0.28, 1) forwards;
 }
 
 .travel-book-turning-prev {
-  animation: book-leaf-backward 460ms cubic-bezier(0.24, 0.82, 0.28, 1) forwards;
+  animation: book-leaf-backward 480ms cubic-bezier(0.24, 0.82, 0.28, 1) forwards;
 }
 
 @keyframes book-leaf-forward {
@@ -490,22 +787,28 @@
     transform: rotateY(0deg);
     opacity: 0.98;
   }
-  55% {
-    opacity: 0.95;
+  50% {
+    opacity: 0.96;
+    box-shadow:
+      inset 30px 0 42px -16px rgba(0, 0, 0, 0.56),
+      -28px 18px 46px rgba(0, 0, 0, 0.4);
   }
   100% {
-    transform: rotateY(-172deg);
+    transform: rotateY(-174deg);
     opacity: 0;
   }
 }
 
 @keyframes book-leaf-backward {
   0% {
-    transform: rotateY(-172deg);
+    transform: rotateY(-174deg);
     opacity: 0.95;
   }
-  55% {
+  50% {
     opacity: 0.98;
+    box-shadow:
+      inset 30px 0 42px -16px rgba(0, 0, 0, 0.56),
+      -28px 18px 46px rgba(0, 0, 0, 0.4);
   }
   100% {
     transform: rotateY(0deg);
@@ -513,7 +816,7 @@
   }
 }
 
-/* ===== MEDIA / POLAROID GALLERY ===== */
+/* ===== MEDIA / WASHI-TAPE POLAROID GALLERY ===== */
 .travel-book-page-media {
   display: flex;
   align-items: center;
@@ -527,10 +830,11 @@
 }
 
 .travel-book-media h3 {
-  margin: 0 0 1rem;
+  margin: 0 0 1.15rem;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 500;
+  color: #54493e;
 }
 
 .travel-book-media-status {
@@ -541,33 +845,56 @@
 .travel-book-media-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.95rem;
+  gap: 1.15rem;
 }
 
 .travel-book-media-item {
+  position: relative;
   margin: 0;
-  padding: 0.5rem 0.5rem 0.75rem;
-  border: 1px solid #dfd7c7;
-  border-radius: 0.35rem;
-  background: #fff;
-  box-shadow: 0 8px 20px rgb(46 37 28 / 12%);
+  padding: 0.55rem 0.55rem 1.05rem;
+  border: 1px solid #e2dacb;
+  border-radius: 3px;
+  background: #fffefb;
+  box-shadow:
+    0 10px 24px rgb(46 37 28 / 14%),
+    0 2px 5px rgb(46 37 28 / 8%);
   transition:
-    transform 200ms ease,
-    box-shadow 200ms ease;
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+/* Delicate translucent washi tape holding the print onto the paper */
+.travel-book-washi-tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 58px;
+  height: 16px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: linear-gradient(90deg, rgba(226, 209, 172, 0.55), rgba(242, 228, 196, 0.72), rgba(220, 202, 164, 0.52));
+  border-left: 1px dashed rgba(154, 134, 98, 0.25);
+  border-right: 1px dashed rgba(154, 134, 98, 0.25);
+  box-shadow: 0 2px 4px rgba(46, 37, 28, 0.12);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.travel-book-media-tilt-right .travel-book-washi-tape {
+  transform: translateX(-50%) rotate(2.4deg);
 }
 
 .travel-book-media-tilt-left {
-  transform: rotate(-1.1deg);
+  transform: rotate(-1.3deg);
 }
 
 .travel-book-media-tilt-right {
-  transform: rotate(1.1deg);
+  transform: rotate(1.3deg);
 }
 
 .travel-book-media-item:hover,
 .travel-book-media-item:focus-within {
-  transform: rotate(0deg) translateY(-2px);
-  box-shadow: 0 14px 28px rgb(46 37 28 / 18%);
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow: 0 16px 32px rgb(46 37 28 / 20%);
 }
 
 .travel-book-media-item:first-child:nth-last-child(1) {
@@ -600,7 +927,7 @@
 }
 
 .travel-book-media-item figcaption {
-  padding: 0.65rem 0.35rem 0.1rem;
+  padding: 0.72rem 0.35rem 0;
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 0.88rem;
   font-style: italic;
@@ -643,9 +970,19 @@
   place-items: center;
   padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
     max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
-  background: rgba(10, 8, 6, 0.9);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(10, 8, 6, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: lightbox-fade-in 180ms ease-out;
+}
+
+@keyframes lightbox-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .travel-book-lightbox-panel {
@@ -667,6 +1004,7 @@
   position: relative;
   display: grid;
   place-items: center;
+  touch-action: pan-y;
 }
 
 .travel-book-lightbox-stage img {
@@ -675,7 +1013,7 @@
   border-radius: 10px;
   object-fit: contain;
   background: #0c0a08;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
 }
 
 .travel-book-lightbox-nav {
@@ -689,7 +1027,7 @@
   font-size: 24px;
   display: grid;
   place-items: center;
-  background: rgba(20, 16, 12, 0.82);
+  background: rgba(20, 16, 12, 0.84);
 }
 
 .travel-book-lightbox-prev {
@@ -705,7 +1043,7 @@
   text-align: center;
   font-family: Georgia, 'Times New Roman', serif;
   font-style: italic;
-  color: #e4d8c5;
+  color: #e6dac8;
 }
 
 /* ===== THUMB CHAPTER NAVIGATION & BOOKMARK STRIP ===== */
@@ -714,12 +1052,19 @@
   grid-template-columns: 1fr minmax(150px, 320px) 1fr;
   align-items: center;
   gap: 0.75rem;
-  margin: 0.35rem 0 0;
+  margin: 0.25rem 0 0;
 }
 
 .travel-book-chapter-nav button {
   min-height: 2.85rem;
+  padding: 0.65rem 1.05rem;
   border-radius: 14px;
+  border-color: rgba(212, 193, 152, 0.28);
+  background: rgba(31, 24, 18, 0.9);
+}
+
+.travel-book-chapter-nav button:first-child {
+  justify-self: start;
 }
 
 .travel-book-chapter-nav button:last-child {
@@ -731,7 +1076,7 @@
   gap: 0.4rem;
   text-align: center;
   font-size: 0.82rem;
-  color: #c5b8a4;
+  color: #cbbda9;
 }
 
 .travel-book-progress {
@@ -745,7 +1090,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: #d4d5aa;
+  background: linear-gradient(90deg, #b89658, #e4cfa0);
   transition: width 280ms ease;
 }
 
@@ -762,10 +1107,10 @@
   flex: 0 0 auto;
   max-width: 190px;
   min-height: 2.5rem;
-  padding: 0.45rem 0.75rem;
-  border-color: rgba(150, 128, 96, 0.26);
-  background: rgba(28, 22, 17, 0.65);
-  color: #b7a996;
+  padding: 0.45rem 0.78rem;
+  border-color: rgba(164, 140, 106, 0.28);
+  background: rgba(28, 22, 17, 0.68);
+  color: #baa995;
   font-size: 0.8rem;
   white-space: nowrap;
   overflow: hidden;
@@ -784,12 +1129,13 @@
 
 .travel-book-chapter-strip button.is-active {
   color: var(--book-ink);
-  border-color: var(--border-subtle, #d8d4ca);
+  border-color: #dfca96;
   background: var(--book-paper);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
 }
 
 .travel-book-chapter-strip button.is-active span {
-  background: rgba(48, 42, 37, 0.1);
+  background: rgba(48, 42, 37, 0.12);
 }
 
 .travel-book-empty {
@@ -838,17 +1184,28 @@
 @media (max-width: 760px) {
   .travel-book-shell {
     width: 100%;
-    padding-top: 0.15rem;
+    padding-top: 0.1rem;
+  }
+
+  .travel-book-closed-stage {
+    padding: 0.9rem 0.45rem 0.9rem;
   }
 
   .travel-book-closed-volume {
-    width: min(100%, 336px);
-    min-height: 430px;
+    width: min(100%, 334px);
+    min-height: 432px;
   }
 
   .travel-book-board {
-    padding: 8px 12px 10px 8px;
+    padding: 8px 13px 10px 8px;
     border-radius: 0.7rem 1.25rem 1.25rem 0.7rem;
+  }
+
+  /* Ribbon tucked neatly on the top-right margin on mobile single page */
+  .travel-book-open-ribbon {
+    left: auto;
+    right: 28px;
+    height: 36px;
   }
 
   /* Layered paper edge visible on the right of the single vertical sheet */
@@ -860,7 +1217,9 @@
     right: 4px;
     width: var(--book-remaining-px);
     border-radius: 0 6px 6px 0;
-    background: repeating-linear-gradient(90deg, #f3e9d4 0 1.5px, #cbbca2 1.5px 3px);
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.14), transparent 12%, transparent 88%, rgba(0, 0, 0, 0.18)),
+      repeating-linear-gradient(90deg, #f6eedb 0 1.4px, #c9b99e 1.4px 2.8px);
     pointer-events: none;
   }
 
@@ -874,9 +1233,9 @@
     min-height: 34px;
     padding: 5px 11px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(14, 12, 10, 0.36);
-    color: #e5d8c2;
+    border: 1px solid rgba(255, 245, 224, 0.2);
+    background: rgba(14, 12, 10, 0.38);
+    color: #e8dcc6;
     font-size: 0.76rem;
     font-weight: 600;
   }
@@ -893,7 +1252,7 @@
 
   .travel-book-page {
     min-height: auto;
-    padding: 1.55rem 1.35rem 1.55rem 1.85rem;
+    padding: 1.55rem 1.35rem 1.55rem 1.9rem;
   }
 
   .travel-book-spine-stitch {
@@ -908,22 +1267,24 @@
   }
 
   .travel-book-page:first-child {
-    min-height: 46vh;
+    min-height: 44vh;
     border-radius: 0.35rem 1rem 0 0;
-    border-right: 1px solid var(--border-subtle, #d8d4ca);
-    background: linear-gradient(90deg, #e7dbc3 0%, var(--book-paper) 7%, var(--book-paper-warm) 100%);
+    border-right: 1px solid #d9cfbd;
+    background:
+      repeating-linear-gradient(0deg, rgba(120, 96, 66, 0.022) 0 1px, transparent 1px 28px),
+      linear-gradient(90deg, #e5d7bd 0%, #fffdf8 8%, #f6ecd8 100%);
     box-shadow:
-      inset 16px 0 22px -16px rgba(0, 0, 0, 0.42),
+      inset 18px 0 24px -16px rgba(0, 0, 0, 0.44),
       0 12px 30px rgb(46 37 28 / 12%);
   }
 
   .travel-book-page:last-child {
-    border-left: 1px solid var(--border-subtle, #d8d4ca);
-    border-top: 1px dashed rgba(90, 72, 54, 0.18);
+    border-left: 1px solid #d9cfbd;
+    border-top: 1px dashed rgba(90, 72, 54, 0.2);
     border-radius: 0 0 1rem 0.35rem;
-    background: linear-gradient(90deg, #e7dbc3 0%, var(--book-paper) 7%, var(--book-paper-warm) 100%);
+    background: linear-gradient(90deg, #e5d7bd 0%, #fffdf8 8%, #f6ecd8 100%);
     box-shadow:
-      inset 16px 0 22px -16px rgba(0, 0, 0, 0.42),
+      inset 18px 0 24px -16px rgba(0, 0, 0, 0.44),
       0 12px 30px rgb(46 37 28 / 12%);
   }
 
@@ -940,7 +1301,7 @@
   }
 
   .travel-book-mobile-memories .travel-book-page:last-child {
-    border-top: 1px solid var(--border-subtle, #d8d4ca);
+    border-top: 1px solid #d9cfbd;
     border-radius: 0.35rem 1rem 1rem 0.35rem;
   }
 
@@ -979,23 +1340,29 @@
   }
 
   .travel-book-chapter-number {
-    top: 1.15rem;
-    right: 1.2rem;
-    font-size: 2rem;
+    bottom: 1.15rem;
+    right: 1.25rem;
+    font-size: 2.2rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .travel-book-closed-volume,
+  .travel-book-cover,
   .travel-book-board,
   .travel-book-page,
   .travel-book-media-item,
+  .travel-book-corner-curl,
   .travel-book-progress i {
     transition: none;
   }
 
   .travel-book-turning-leaf {
     display: none;
+    animation: none;
+  }
+
+  .travel-book-lightbox {
     animation: none;
   }
 }
