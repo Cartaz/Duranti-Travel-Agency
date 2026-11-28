@@ -695,11 +695,15 @@ button.danger {
     max-width: calc(100% - 64px);
   }
 
-  .chapter-card {
+  .chapter-card:not(.chapter-card-live) {
     grid-template-columns: 34px minmax(0, 1fr);
   }
 
-  .chapter-count {
+  .chapter-card.chapter-card-live {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter-card:not(.chapter-card-live) .chapter-count {
     grid-column: 2;
     width: auto;
     height: auto;

@@ -190,7 +190,7 @@ function AppShellLayout({ readiness }: { readiness: AppShellReadiness }) {
           </span>
           <span>
             <strong>DTAgency</strong>
-            <small>viaggia con noi, viaggio, con i topi</small>
+            <small>Viaggia con noi, viaggia, con i topi</small>
           </span>
         </NavLink>
         <span className="offline-badge">offline-first</span>
