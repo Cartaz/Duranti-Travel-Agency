@@ -53,16 +53,17 @@ button.trip-primary-action {
   font-weight: 650;
 }
 
-.chapter-card-live {
+.chapter-card.chapter-card-live {
   display: grid;
+  grid-template-columns: 1fr;
   gap: 16px;
 }
 
 .chapter-heading-row {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 18px;
-  align-items: start;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
 }
 
 .chapter-empty {
@@ -288,9 +289,27 @@ button.trip-primary-action {
     justify-items: start;
   }
 
+  .trip-page-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .trip-page-heading .trip-page-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .trip-page-heading .trip-page-actions > :first-child {
+    grid-column: 1 / -1;
+  }
+
   .chapter-heading-row {
-    grid-template-columns: auto 1fr auto;
-    gap: 10px;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: start;
   }
 
   .trip-card {

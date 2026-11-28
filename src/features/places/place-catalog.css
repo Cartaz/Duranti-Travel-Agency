@@ -10,8 +10,8 @@
 .place-import-review,
 .place-candidates,
 .place-catalog-list {
-  background: var(--surface, #fff);
-  border: 1px solid rgba(20, 30, 40, 0.12);
+  background: var(--surface, rgba(28, 23, 18, 0.9));
+  border: 1px solid #46392b;
   border-radius: 18px;
   padding: 1.1rem;
 }
@@ -43,7 +43,23 @@
 .place-card-edit input,
 .place-card-edit textarea {
   width: 100%;
+  min-height: 46px;
   box-sizing: border-box;
+  border: 1px solid #4e4030;
+  border-radius: 12px;
+  padding: 11px 12px;
+  background: #14100c;
+  color: #f3eadc;
+  font: inherit;
+}
+
+.place-import-form input:focus-visible,
+.place-import-review input:focus-visible,
+.place-import-review textarea:focus-visible,
+.place-card-edit input:focus-visible,
+.place-card-edit textarea:focus-visible {
+  outline: 2px solid #a1845d;
+  outline-offset: 1px;
 }
 .place-import-form button,
 .place-import-review button {
@@ -65,9 +81,9 @@
   gap: 0.2rem;
   text-align: left;
   padding: 0.85rem;
-  border: 1px solid rgba(20, 30, 40, 0.14);
+  border: 1px solid #4e4030;
   border-radius: 14px;
-  background: transparent;
+  background: rgba(20, 16, 12, 0.55);
   color: inherit;
 }
 .place-candidate.selected {
@@ -84,8 +100,9 @@
   display: grid;
   gap: 0.8rem;
   padding: 1rem;
-  border: 1px solid rgba(20, 30, 40, 0.12);
+  border: 1px solid #4e4030;
   border-radius: 14px;
+  background: rgba(20, 16, 12, 0.52);
 }
 .place-card > div:first-child {
   display: grid;

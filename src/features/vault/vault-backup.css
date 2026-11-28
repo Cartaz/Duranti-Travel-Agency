@@ -8,10 +8,10 @@
 
 .vault-heading,
 .vault-card {
-  background: var(--surface, #fffdf8);
-  border: 1px solid rgba(64, 49, 37, 0.14);
+  background: var(--surface, rgba(28, 23, 18, 0.9));
+  border: 1px solid #46392b;
   border-radius: 20px;
-  box-shadow: 0 14px 40px rgba(54, 38, 23, 0.06);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
 }
 
 .vault-heading {
@@ -57,19 +57,20 @@
 
 .vault-form input {
   width: 100%;
+  min-height: 46px;
   box-sizing: border-box;
-  border: 1px solid rgba(64, 49, 37, 0.2);
+  border: 1px solid #4e4030;
   border-radius: 12px;
-  background: #fff;
-  color: inherit;
-  padding: 0.8rem 0.9rem;
+  background: #14100c;
+  color: #f3eadc;
+  padding: 0.75rem 0.9rem;
   font: inherit;
 }
 
 .vault-form input:focus-visible,
 .vault-actions button:focus-visible,
 .vault-primary:focus-visible {
-  outline: 3px solid rgba(95, 84, 60, 0.24);
+  outline: 3px solid rgba(212, 193, 152, 0.3);
   outline-offset: 2px;
 }
 
@@ -105,22 +106,27 @@
 .vault-feedback,
 .vault-progress {
   margin: 0;
-  background: rgba(47, 73, 60, 0.08);
+  border: 1px solid rgba(156, 172, 111, 0.28);
+  background: rgba(47, 73, 60, 0.24);
+  color: #e6eedb;
 }
 
 .vault-feedback-error {
-  background: rgba(151, 52, 43, 0.1);
-  color: #7b281f;
+  border: 1px solid rgba(209, 108, 96, 0.42);
+  background: rgba(151, 52, 43, 0.24);
+  color: #f5c3b8;
 }
 
 .vault-result {
   display: grid;
   gap: 0.35rem;
-  background: rgba(93, 83, 61, 0.07);
+  border: 1px solid #4a3d2f;
+  background: rgba(20, 16, 12, 0.72);
+  color: #f3eadc;
 }
 
 .vault-result > span {
-  color: rgba(48, 39, 32, 0.72);
+  color: #bfb09e;
 }
 
 .vault-actions {
@@ -132,8 +138,8 @@
 
 .vault-actions .vault-subtle {
   background: transparent;
-  color: inherit;
-  border: 1px solid rgba(64, 49, 37, 0.18);
+  color: #e4d7c3;
+  border: 1px solid #5c4b39;
 }
 
 .vault-actions .vault-danger {
@@ -142,7 +148,7 @@
 }
 
 .vault-staged {
-  border: 1px solid rgba(141, 48, 41, 0.16);
+  border: 1px solid rgba(196, 120, 94, 0.42);
 }
 
 @media (min-width: 720px) {
@@ -157,11 +163,12 @@
 }
 
 .vault-restore-report {
-  background: rgba(151, 52, 43, 0.1);
+  border: 1px solid rgba(209, 108, 96, 0.42);
+  background: rgba(151, 52, 43, 0.22);
 }
 
 .vault-restore-report ul {
   margin: 0.25rem 0 0;
   padding-left: 1.2rem;
-  color: #7b281f;
+  color: #f5c3b8;
 }

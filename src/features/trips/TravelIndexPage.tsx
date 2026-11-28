@@ -72,7 +72,7 @@ export default function TravelIndexPage() {
         <div className="book-intro-copy">
           <p className="eyebrow">DTAgency</p>
           <h1 id="travel-index-title">Il nostro libro dei viaggi</h1>
-          <p className="book-tagline">viaggia con noi, viaggio, con i topi</p>
+          <p className="book-tagline">Viaggia con noi, viaggia, con i topi</p>
           <p className="book-intro-note">
             Un unico libro. Ogni viaggio è un capitolo da pianificare, vivere e conservare.
           </p>
