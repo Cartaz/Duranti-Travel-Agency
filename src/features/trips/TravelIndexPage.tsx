@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Trip, TripStatus } from '../../domain/entities'
+import { formatBookDateRange } from '../../ui/book-cover-theme'
 import { useApplicationServices } from '../../ui/application-context'
+import TravelBookShelf from './TravelBookShelf'
 import './trips.css'
 import './trip-lifecycle.css'
 
@@ -32,18 +34,7 @@ const chapters: Array<{
 ]
 
 function formatTripDates(trip: Trip): string {
-  const format = (value: string): string => {
-    const [year, month, day] = value.split('-').map(Number)
-    if (!year || !month || !day) return value
-    return new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }).format(
-      new Date(year, month - 1, day),
-    )
-  }
-
-  if (trip.startDate && trip.endDate) return `${format(trip.startDate)} — ${format(trip.endDate)}`
-  if (trip.startDate) return `dal ${format(trip.startDate)}`
-  if (trip.endDate) return `fino al ${format(trip.endDate)}`
-  return 'Date da definire'
+  return formatBookDateRange(trip.startDate, trip.endDate)
 }
 
 export default function TravelIndexPage() {
@@ -115,6 +106,8 @@ export default function TravelIndexPage() {
           Apro l’indice locale…
         </p>
       )}
+
+      <TravelBookShelf trips={trips} loading={loading} />
 
       <div className="chapter-list" aria-label="Indice dei viaggi">
         {chapters.map((chapter, index) => {
