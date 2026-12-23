@@ -8,18 +8,13 @@ DTAgency is developed according to **Strategic Programming**: every change must 
 
 The binding repository rules are defined in [`AGENTS.md`](AGENTS.md) and the rationale and decision framework live in [`docs/architecture/strategic-programming.md`](docs/architecture/strategic-programming.md).
 
-## Current milestone: Product completion
+## Current milestone: Polish and release readiness
 
 The storage/security foundation and the strategic architecture audit are integrated in `main`: Dexie/IndexedDB, OPFS media lifecycle, encrypted traveler documents, media integrity scanning with explicit storage reclamation, production Vault export/import/restore with crash recovery and a cross-tab lock, semantic repository queries and automated architectural guardrails.
 
-The core planner is already usable end to end across trips, days, planner blocks, reservations, itinerary, expenses, places, travelers, templates and day media. Active development now focuses on completing the everyday product experience rather than adding new infrastructure.
+The planner is usable end to end across trips, days, planner blocks, reservations, itinerary, expenses, places, travelers, templates and day media. Backup/restore is available from the app (`#/backup`), traveler documents have their own page, days, archived trips and travelers can be deleted, and each trip can be opened as a 3D travel book with a swipeable, iOS-first interaction.
 
-The current sequence is:
-
-1. expose production backup/restore as an everyday user workflow;
-2. complete remaining traveler/document and richer trip-management workflows;
-3. build the book/chapter/page presentation and travel-book interaction;
-4. polish iPhone/PWA UX, real-device regression coverage and release readiness.
+Current work is iPhone/PWA UX polish, real-device regression coverage and release readiness.
 
 The architectural rule remains strict: browser-managed origin storage is operational storage, never the only backup. Important data must remain exportable to an encrypted `.dtagency` Vault outside Safari's origin storage.
 
